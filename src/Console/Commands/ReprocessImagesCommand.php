@@ -53,7 +53,12 @@ class ReprocessImagesCommand extends Command
     public function handle(): int
     {
         $dry = (bool) $this->option('dry-run');
-        $applyWatermark = ! $this->option('watermarked-source');
+
+        // Filigrane : le flag court-circuite la question ; sinon on demande à l'exécution.
+        $watermarkedSource = $this->option('watermarked-source')
+            ?: $this->confirm('Les images sources portent-elles DÉJÀ un filigrane ? (Oui = ne PAS réappliquer le filigrane CS)', false);
+        $applyWatermark = ! $watermarkedSource;
+
         $public = Storage::disk('public');
         $images = app(ImageService::class);
 
