@@ -4,6 +4,7 @@ namespace Cotiga\Lr10ToCsMigration;
 
 use Cotiga\Lr10ToCsMigration\Console\Commands\ImportViewsCommand;
 use Cotiga\Lr10ToCsMigration\Console\Commands\NormalizeImagesCommand;
+use Cotiga\Lr10ToCsMigration\Console\Commands\ReprocessImagesCommand;
 use Illuminate\Support\ServiceProvider;
 
 /**
@@ -22,6 +23,7 @@ class Lr10ToCsMigrationServiceProvider extends ServiceProvider
             $this->commands([
                 ImportViewsCommand::class,
                 NormalizeImagesCommand::class,
+                ReprocessImagesCommand::class,
             ]);
         }
     }
