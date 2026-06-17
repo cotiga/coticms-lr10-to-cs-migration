@@ -1,0 +1,19 @@
+{
+    "name": "cotiga/coticms-lr10-to-cs-migration",
+    "description": "Outillage autonome de migration d'un ancien site (LR10 / ancien CotiCMS) vers CS. À installer en require-dev le temps de la reprise, puis à retirer.",
+    "type": "library",
+    "license": "proprietary",
+    "require": {
+        "php": "^8.3"
+    },
+    "autoload": {
+        "psr-4": {
+            "Cotiga\\Lr10ToCsMigration\\": "src/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": ["Cotiga\\Lr10ToCsMigration\\Lr10ToCsMigrationServiceProvider"]
+        }
+    }
+}
